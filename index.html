@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miracle of Lights | LuckyPop Casino</title>
+  <meta name="description" content="Miracle of Lights at LuckyPop Casino: a Hanukkah slot with 5 reels, four jackpots, Hold and Win, game tools and an eight night gift calendar. Play money only.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LuckyPop Casino">
+  <meta property="og:title" content="Miracle of Lights | LuckyPop Casino">
+  <meta property="og:description" content="Spin Hanukkah reels, fill four jackpots and light a new candle with a gift every night. Play money only.">
+  <meta property="og:url" content="https://natams.github.io/LuckyPop-Miracle-of-Lights/">
+  <meta property="og:image" content="https://natams.github.io/LuckyPop-Miracle-of-Lights/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miracle of Lights at LuckyPop Casino with Grand, Major, Minor and Mini jackpots and a hanukkiah gift calendar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Miracle of Lights | LuckyPop Casino">
+  <meta name="twitter:description" content="Spin Hanukkah reels, fill four jackpots and open a gift every night of Hanukkah.">
+  <meta name="twitter:image" content="https://natams.github.io/LuckyPop-Miracle-of-Lights/og-image.jpg">
+  <meta name="theme-color" content="#0b1d3d">
+  <link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+  <script src="script.js?v=13" defer></script>
+</head>
+<body>
+<div class="hero" aria-hidden="true"></div>
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><a class="logo" href="#"><img src="img/logo.svg" alt="LuckyPop Casino" width="301" height="70"></a><a class="theme-switch is-hanukkah" href="https://natams.github.io/LuckyPop-Christmas-Slots/" aria-label="Switch to Christmas Slots, the Christmas game" title="Switch to Christmas Slots, the Christmas game"><span class="knob"></span><span class="ico tree"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 L12.5 7.5 H10.5 L14 12 H2 L5.5 7.5 H3.5 Z" fill="#3fc47a"/><rect x="7" y="12" width="2" height="2.5" fill="#c08a4a"/></svg></span><span class="ico menorah"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5 V9.5 H14 V5.5 M5 5.5 V9.5 M8 3.5 V14 M11 5.5 V9.5 M5 14 H11" fill="none" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ff9f1f"><circle cx="2" cy="3.6" r="1.1"/><circle cx="5" cy="3.6" r="1.1"/><circle cx="8" cy="1.6" r="1.1"/><circle cx="11" cy="3.6" r="1.1"/><circle cx="14" cy="3.6" r="1.1"/></g></svg></span></a></div>
+    <div class="bar">
+      <p class="balance"><img src="img/coin_gold.png" alt="" width="30" height="30"><span><small>Balance</small><b id="coins">0</b></span></p>
+      <button type="button" class="chip" id="open-calendar"><img src="img/gift_blue.svg" alt="" width="24" height="24">Calendar<span class="badge" id="door-badge" hidden>1</span></button>
+      <button type="button" class="chip" id="open-shop"><img src="img/coin_gold.png" alt="" width="22" height="22">Shop</button>
+    </div>
+    <div class="account">
+      <button type="button" class="sound-btn" id="sound-btn" aria-label="Sound off" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="btn btn-ghost" data-account="login">Login</button>
+      <button type="button" class="btn btn-red" data-account="signup">Signup</button>
+    </div>
+  </div>
+</header>
+<div id="app"
+  data-welcome-coins="1000"
+  data-welcome-tools="freeze:2,respin:1,wand:1,bomb:1"
+  data-bets="10,20,50,100"
+  data-scatter-pay="2"
+  data-free-spins="5,8,12"
+  data-big-win="10"
+  data-mega-win="25"
+  data-event-start="2026-12-04"
+  data-event-days="8"
+  data-hold-trigger="6"
+  data-respins="3"
+  data-respin-chance="0.05"
+  data-full-mult="2">
+
+  <main class="layout">
+    <section class="game" aria-label="Miracle of Lights">
+      <div class="stage">
+        <div class="marquee">
+          <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+          <h1 class="game-title"><img src="img/game_title.svg" alt="Miracle of Lights" width="600" height="212"></h1>
+          <div class="jackpots" id="jackpots">
+            <p class="jp grand" data-jackpot="grand" data-value="50" data-need="6" data-chance="0.0087" data-spins="8" data-mult="3" data-img="img/coin_gold.png"><small>Grand</small><b class="jp-value">4,000</b><span class="meter"></span></p>
+            <p class="jp major" data-jackpot="major" data-value="20" data-need="5" data-chance="0.027" data-spins="5" data-mult="2" data-img="img/coin_purple.png"><small>Major</small><b class="jp-value">600</b><span class="meter"></span></p>
+            <p class="jp minor" data-jackpot="minor" data-value="10" data-need="5" data-chance="0.0667" data-spins="3" data-mult="2" data-img="img/coin_blue.png"><small>Minor</small><b class="jp-value">200</b><span class="meter"></span></p>
+            <p class="jp mini" data-jackpot="mini" data-value="5" data-need="4" data-chance="0.2" data-spins="2" data-mult="1" data-img="img/coin_red.png"><small>Mini</small><b class="jp-value">80</b><span class="meter"></span></p>
+          </div>
+        </div>
+        <div class="garland" aria-hidden="true"></div>
+        <div class="window">
+          <div class="reels-wrap">
+            <div class="reels" id="reels"></div>
+            <svg class="lines" id="lines" aria-hidden="true"></svg>
+            <div class="respin-bar" id="respin-bar" hidden><span>Respins</span><span class="pips" id="respin-pips"></span><span class="hold-total">Total <b id="hold-total">0</b></span></div>
+            <div class="win-banner" id="win-banner" aria-hidden="true"><span id="win-tier"></span><b id="win-amount"></b></div>
+          </div>
+        </div>
+        <p class="message" id="message" role="status"></p>
+
+        <div class="dock">
+          <div class="bet">
+            <small>Bet</small>
+            <div class="bet-row">
+              <button type="button" class="step" id="bet-down" aria-label="Lower bet">−</button>
+              <b id="bet">10</b>
+              <button type="button" class="step" id="bet-up" aria-label="Raise bet">+</button>
+            </div>
+            <button type="button" class="max" id="bet-max">Max bet</button>
+          </div>
+          <button type="button" class="spin" id="spin" aria-label="Spin"><img src="img/spin.svg" alt="" width="40" height="40"><span id="spin-word">Spin</span><small id="spin-sub"></small></button>
+          <div class="last-win">
+            <small>Win</small>
+            <b id="last-win">0</b>
+          </div>
+        </div>
+
+        <div class="tools" role="group" aria-label="Game tools">
+          <button type="button" class="tool" data-tool="freeze"><span class="tool-icon"><img src="img/tool_freeze.svg" alt="" width="30" height="30"></span><b>Freeze</b><i id="count-freeze">0</i></button>
+          <button type="button" class="tool" data-tool="respin"><span class="tool-icon"><img src="img/tool_respin.svg" alt="" width="30" height="30"></span><b>Respin</b><i id="count-respin">0</i></button>
+          <button type="button" class="tool" data-tool="wand"><span class="tool-icon"><img src="img/tool_wand.svg" alt="" width="30" height="30"></span><b>Wand</b><i id="count-wand">0</i></button>
+          <button type="button" class="tool" data-tool="bomb"><span class="tool-icon"><img src="img/tool_bomb.svg" alt="" width="30" height="30"></span><b>Bomb</b><i id="count-bomb">0</i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paytable" aria-labelledby="pay-title">
+      <button type="button" class="side-head" id="pay-toggle" aria-expanded="false" aria-controls="pay-body">
+        <span class="pay-title" id="pay-title">Winning Combos</span>
+        <p>Bet <b data-fill="bet">10</b></p>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="pay-body" id="pay-body">
+      <div class="pay-grid" id="pay-grid"></div>
+      <div class="pay-special">
+        <p><img src="img/menorah.png" alt="" width="40" height="40"><span><b>Wild</b> Stands in for any symbol except Bonus.</span></p>
+        <p><img src="img/bonus.png" alt="" width="40" height="40"><span><b>Bonus</b> 3, 4 or 5 anywhere win <span data-fill="free">5, 8 or 12</span> free spins.</span></p>
+        <p><img src="img/coin_gold.png" alt="" width="40" height="40"><span><b>Hold and Win</b> Land 6 or more coins and they lock in place for 3 respins. Every new coin resets the respins to 3. Coins pay their value, and filling all 15 spots doubles the total.</span></p>
+        <p><img src="img/coin_red.png" alt="" width="40" height="40"><span><b>Jackpots</b> Glowing Mini, Minor, Major and Grand symbols land on the reels: Mini most often, then Minor, Major and, rarely, Grand. Each one lights up a dot under its jackpot. Light every dot (4 Mini, 5 Minor, 5 Major or 6 Grand) to win that jackpot, worth 5, 10, 20 or 50 times your bet, plus Jackpot Spins: 2 free spins, 3 at 2x, 5 at 2x or 8 at 3x. Your dots are saved between visits.</span></p>
+      </div>
+      <details class="lines-box">
+        <summary>See all 20 paylines</summary>
+        <div class="paylines" id="paylines" aria-label="The 20 paylines"></div>
+      </details>
+      </div>
+    </section>
+  </main>
+
+
+  <div id="symbols" hidden>
+    <span data-sym="latke" data-img="img/latkes.png" data-name="Latkes" data-weight="9" data-pay="0.3,0.8,2.5"></span>
+    <span data-sym="candle" data-img="img/candle.png" data-name="Candle" data-weight="9" data-pay="0.3,0.8,3"></span>
+    <span data-sym="jug" data-img="img/oiljug.png" data-name="Oil jug" data-weight="7" data-pay="0.4,1.2,5"></span>
+    <span data-sym="dreidel" data-img="img/dreidel.png" data-name="Dreidel" data-weight="5" data-pay="0.5,1.6,7"></span>
+    <span data-sym="donut" data-img="img/sufganiyah.png" data-name="Sufganiyah" data-weight="3" data-pay="0.2,0.8,3.5,18"></span>
+    <span data-sym="star" data-img="img/star.png" data-name="Star of David" data-weight="2" data-pay="0.3,1.6,7,45"></span>
+    <span data-sym="jp" data-img="img/coin_gold.png" data-name="Jackpot symbol" data-weight="0"></span>
+    <span data-sym="menorah" data-img="img/menorah.png" data-name="Wild" data-weight="1.5" data-pay="0.5,2.5,12,150" data-wild></span>
+    <span data-sym="bonus" data-img="img/bonus.png" data-name="Bonus" data-weight="1.2" data-scatter></span>
+    <span data-sym="coin" data-img="img/coin_gold.png" data-name="Coin" data-weight="5.8" data-coin></span>
+  </div>
+
+  <div id="coin-values" hidden>
+    <span data-value="1" data-weight="50"></span>
+    <span data-value="2" data-weight="26"></span>
+    <span data-value="3" data-weight="12"></span>
+    <span data-value="5" data-weight="5"></span>
+    <span data-value="10" data-weight="1"></span>
+  </div>
+
+  <ol id="days" hidden>
+    <li data-coins="300"></li>
+    <li data-freeze="2" data-respin="1"></li>
+    <li data-coins="500"></li>
+    <li data-free="8"></li>
+    <li data-wand="2" data-bomb="1"></li>
+    <li data-coins="1000"></li>
+    <li data-free="10" data-respin="2"></li>
+    <li data-coins="5000" data-free="20" data-freeze="5" data-respin="5" data-wand="5" data-bomb="5"></li>
+  </ol>
+
+  <ol id="grand-tiers" hidden>
+    <li data-need="7" data-name="full gift" data-coins="5000" data-free="20" data-freeze="5" data-respin="5" data-wand="5" data-bomb="5"></li>
+    <li data-need="4" data-name="half gift" data-coins="2500" data-free="10" data-freeze="2" data-respin="2" data-wand="2" data-bomb="2"></li>
+    <li data-need="0" data-name="small gift" data-coins="1000" data-free="5" data-freeze="1" data-respin="1" data-wand="1" data-bomb="1"></li>
+  </ol>
+
+  <dialog id="welcome-dialog" class="sheet-dialog" aria-labelledby="welcome-title">
+    <div class="sheet center">
+      <img src="img/coin_gold.png" alt="" width="90" height="90" class="float">
+      <p class="kicker">Welcome to LuckyPop</p>
+      <h2 id="welcome-title"><span data-fill="welcome">1,000</span> free coins</h2>
+      <p class="welcome-tools"><i><img src="img/tool_freeze.svg" alt="" width="30" height="30">2 Freezes</i><i><img src="img/tool_respin.svg" alt="" width="30" height="30">1 Respin</i><i><img src="img/tool_wand.svg" alt="" width="30" height="30">1 Wand</i><i><img src="img/tool_bomb.svg" alt="" width="30" height="30">1 Bomb</i></p>
+      <p>Your Hanukkah Calendar has a gift waiting too. A new candle and a new gift light up every night of Hanukkah.</p>
+      <button type="button" class="btn btn-red wide" id="claim-welcome">Claim gifts</button>
+    </div>
+  </dialog>
+
+  <dialog id="calendar-dialog" class="full-dialog" aria-labelledby="calendar-title">
+    <div class="cal">
+      <div class="cal-head">
+        <div>
+          <p class="kicker">Hanukkah Calendar</p>
+          <h2 id="calendar-title">Eight Nights</h2>
+        </div>
+        <button type="button" class="close-x close" aria-label="Close calendar">✕</button>
+      </div>
+      <div class="cal-stats">
+        <p><b id="cal-opened">0</b><small>Gifts opened</small></p>
+        <p><b id="cal-streak">0</b><small>Night streak</small></p>
+        <p><b id="cal-left">8</b><small>Nights left</small></p>
+      </div>
+      <div class="cal-body">
+        <div class="cal-scroll" id="cal-scroll">
+          <div class="path" id="path">
+            <svg class="pipe" id="pipe" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" id="reveal" hidden>
+        <div class="reveal-rays" aria-hidden="true"></div>
+        <div class="reveal-card">
+          <p class="kicker" id="reveal-day"></p>
+          <h3 class="reveal-title">You opened a gift!</h3>
+          <div class="reveal-prizes" id="reveal-prizes"></div>
+          <p class="reveal-text" id="reveal-text"></p>
+          <button type="button" class="btn wide collect-btn" id="collect">Collect</button>
+        </div>
+      </div>
+      <p class="cal-msg" id="cal-msg" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="shop-dialog" class="full-dialog" aria-labelledby="shop-title">
+    <div class="shop">
+      <div class="cal-head">
+        <div>
+          <p class="kicker">LuckyPop Shop</p>
+          <h2 id="shop-title">Shop</h2>
+        </div>
+        <button type="button" class="close-x close" aria-label="Close shop">✕</button>
+      </div>
+      <div class="shop-tabs" role="tablist">
+        <button type="button" class="shop-tab on" data-shop-tab="boosts" role="tab">Boosts for coins</button>
+        <button type="button" class="shop-tab" data-shop-tab="bundles" role="tab">Hanukkah bundles</button>
+      </div>
+      <div class="shop-pane boosts" data-pane="boosts">
+        <p class="boost-balance"><img src="img/coin_gold.png" alt="" width="22" height="22">Your balance <b id="shop-coins">0</b></p>
+        <div class="boost">
+          <img src="img/tool_freeze.svg" alt="" width="44" height="44">
+          <span class="row-text"><b>Freeze</b><small>Hold reels in place for your next spin</small><em>You have <span data-own="freeze">0</span></em></span>
+          <span class="boost-buy">
+            <button type="button" class="coin-price" data-buy="freeze" data-qty="1" data-cost="40"><img src="img/coin_gold.png" alt="" width="16" height="16">40 <small>×1</small></button>
+            <button type="button" class="coin-price" data-buy="freeze" data-qty="5" data-cost="150"><img src="img/coin_gold.png" alt="" width="16" height="16">150 <small>×5</small></button>
+          </span>
+        </div>
+        <div class="boost">
+          <img src="img/tool_respin.svg" alt="" width="44" height="44">
+          <span class="row-text"><b>Respin</b><small>Spin one reel again and keep the rest</small><em>You have <span data-own="respin">0</span></em></span>
+          <span class="boost-buy">
+            <button type="button" class="coin-price" data-buy="respin" data-qty="1" data-cost="60"><img src="img/coin_gold.png" alt="" width="16" height="16">60 <small>×1</small></button>
+            <button type="button" class="coin-price" data-buy="respin" data-qty="5" data-cost="220"><img src="img/coin_gold.png" alt="" width="16" height="16">220 <small>×5</small></button>
+          </span>
+        </div>
+        <div class="boost">
+          <img src="img/tool_wand.svg" alt="" width="44" height="44">
+          <span class="row-text"><b>Wand</b><small>Turn any symbol into a Wild</small><em>You have <span data-own="wand">0</span></em></span>
+          <span class="boost-buy">
+            <button type="button" class="coin-price" data-buy="wand" data-qty="1" data-cost="120"><img src="img/coin_gold.png" alt="" width="16" height="16">120 <small>×1</small></button>
+            <button type="button" class="coin-price" data-buy="wand" data-qty="5" data-cost="450"><img src="img/coin_gold.png" alt="" width="16" height="16">450 <small>×5</small></button>
+          </span>
+        </div>
+        <div class="boost">
+          <img src="img/tool_bomb.svg" alt="" width="44" height="44">
+          <span class="row-text"><b>Bomb</b><small>Blast 5 symbols and refill the reels</small><em>You have <span data-own="bomb">0</span></em></span>
+          <span class="boost-buy">
+            <button type="button" class="coin-price" data-buy="bomb" data-qty="1" data-cost="90"><img src="img/coin_gold.png" alt="" width="16" height="16">90 <small>×1</small></button>
+            <button type="button" class="coin-price" data-buy="bomb" data-qty="5" data-cost="350"><img src="img/coin_gold.png" alt="" width="16" height="16">350 <small>×5</small></button>
+          </span>
+        </div>
+      </div>
+      <div class="bundles shop-pane" data-pane="bundles" hidden>
+      <button type="button" class="item bundle" data-coins="1000" data-freeze="1" data-respin="1" data-wand="1" data-bomb="1" data-price="$0.99">
+        <span class="bundle-art"><img src="img/coin_gold.png" alt="" width="84" height="84"></span>
+        <span class="bundle-body">
+          <b>Starter bundle</b>
+          <span class="bundle-list"><i><img src="img/coin_gold.png" alt="" width="20" height="20">1,000</i><i><img src="img/tool_freeze.svg" alt="" width="20" height="20">1</i><i><img src="img/tool_respin.svg" alt="" width="20" height="20">1</i><i><img src="img/tool_wand.svg" alt="" width="20" height="20">1</i><i><img src="img/tool_bomb.svg" alt="" width="20" height="20">1</i></span>
+        </span>
+        <span class="price">$0.99</span>
+      </button>
+      <button type="button" class="item bundle hot" data-coins="6000" data-freeze="3" data-respin="3" data-wand="3" data-bomb="3" data-price="$4.99">
+        <span class="bundle-tag">Most popular</span><span class="bundle-art"><img src="img/gift_blue.svg" alt="" width="92" height="92"></span>
+        <span class="bundle-body">
+          <b>Hanukkah bundle</b>
+          <span class="bundle-list"><i><img src="img/coin_gold.png" alt="" width="20" height="20">6,000</i><i><img src="img/tool_freeze.svg" alt="" width="20" height="20">3</i><i><img src="img/tool_respin.svg" alt="" width="20" height="20">3</i><i><img src="img/tool_wand.svg" alt="" width="20" height="20">3</i><i><img src="img/tool_bomb.svg" alt="" width="20" height="20">3</i></span>
+        </span>
+        <span class="price">$4.99</span>
+      </button>
+      <button type="button" class="item bundle best" data-coins="15000" data-freeze="6" data-respin="6" data-wand="6" data-bomb="6" data-price="$9.99">
+        <span class="bundle-tag">Best value</span><span class="bundle-art"><img src="img/gift_gold.svg" alt="" width="84" height="84"><img src="img/coin_gold.png" alt="" width="48" height="48"></span>
+        <span class="bundle-body">
+          <b>Mega jackpot bundle</b>
+          <span class="bundle-list"><i><img src="img/coin_gold.png" alt="" width="20" height="20">15,000</i><i><img src="img/tool_freeze.svg" alt="" width="20" height="20">6</i><i><img src="img/tool_respin.svg" alt="" width="20" height="20">6</i><i><img src="img/tool_wand.svg" alt="" width="20" height="20">6</i><i><img src="img/tool_bomb.svg" alt="" width="20" height="20">6</i></span>
+        </span>
+        <span class="price">$9.99</span>
+      </button>
+      </div>
+      <p class="shop-note" data-pane="bundles" hidden>Demo bundles. No payments are taken and no items are added.</p>
+      <p class="shop-msg" id="shop-msg" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="account-dialog" class="sheet-dialog" aria-labelledby="account-title">
+    <form class="sheet" id="account-form" novalidate>
+      <button type="button" class="close-x close sheet-close" aria-label="Close">✕</button>
+      <div class="tabs">
+        <button type="button" class="tab" data-tab="login">Login</button>
+        <button type="button" class="tab" data-tab="signup">Signup</button>
+      </div>
+      <h2 id="account-title"></h2>
+      <p class="muted">Nothing you type here is sent anywhere.</p>
+      <label class="field"><span>Email</span><input type="email" name="email" autocomplete="off"></label>
+      <label class="field"><span>Password</span><input type="password" name="password" autocomplete="off"></label>
+      <button type="submit" class="btn btn-red wide" id="account-submit"></button>
+      <p class="form-msg" id="account-msg" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="ready-dialog" class="sheet-dialog" aria-labelledby="ready-title">
+    <div class="sheet center">
+      <div class="ready-art"><span class="ready-glow"></span><img src="img/gift_blue.svg" alt="" width="120" height="120" class="float"></div>
+      <p class="kicker">Hanukkah Calendar</p>
+      <h2 id="ready-title"></h2>
+      <p>A new candle is ready to light on the hanukkiah. Open your gift before midnight!</p>
+      <button type="button" class="btn btn-red wide" id="ready-open">Open calendar</button>
+      <button type="button" class="btn btn-line wide close">Later</button>
+    </div>
+  </dialog>
+
+  <dialog id="empty-dialog" class="sheet-dialog" aria-labelledby="empty-title">
+    <div class="sheet center">
+      <img src="img/tool_freeze.svg" alt="" width="80" height="80" class="float">
+      <h2 id="empty-title">Out of coins</h2>
+      <p>Tomorrow night's gift on your Hanukkah Calendar has more for you, or top up in the shop.</p>
+      <button type="button" class="btn btn-red wide" id="empty-shop">Visit the shop</button>
+      <button type="button" class="btn btn-line wide close">See you tomorrow</button>
+    </div>
+  </dialog>
+
+
+  <div id="messages" hidden>
+    <span data-msg="ready"></span>
+    <span data-msg="holdTitle">Hold and Win</span>
+    <span data-msg="holdSub">{n} coins locked</span>
+    <span data-msg="holdStart">{n} coins locked! Every new coin resets your 3 respins.</span>
+    <span data-msg="holdNew">New coin! Respins back to {n}.</span>
+    <span data-msg="holdLeft">Respins left: {n}</span>
+    <span data-msg="holdEnd">Hold and Win paid {amount} coins!</span>
+    <span data-msg="holdFull">Full screen! Coins doubled</span>
+    <span data-msg="holdWord">Respin</span>
+    <span data-msg="jpMini">Mini</span>
+    <span data-msg="jpMinor">Minor</span>
+    <span data-msg="jpMajor">Major</span>
+    <span data-msg="jpGrand">Grand</span>
+    <span data-msg="jpTitle">{name} jackpot</span>
+    <span data-msg="jpWin">{name} jackpot! You won {amount} coins and {spins} Jackpot Spins{mult}.</span>
+    <span data-msg="jpStep">{name} symbol! {have} of {need} collected.</span>
+    <span data-msg="freeSubMult">{n} left at {m}x</span>
+    <span data-msg="spinning">Good luck!</span>
+    <span data-msg="lose">No win this time. A tool could turn it around.</span>
+    <span data-msg="loseNoTools">No win this time.</span>
+    <span data-msg="lineWin">Line {line}: {count} × {name} pays {amount}</span>
+    <span data-msg="moreLines">and {n} more</span>
+    <span data-msg="scatterWin">{count} Bonus symbols: {spins} free spins!</span>
+    <span data-msg="toolWin">The {tool} added {amount} coins!</span>
+    <span data-msg="toolNoWin">No new win from the {tool}. Try another tool or spin again.</span>
+    <span data-msg="welcome">{coins} coins added. Merry spinning!</span>
+    <span data-msg="tierWin">Win</span>
+    <span data-msg="tierBig">Big win</span>
+    <span data-msg="tierMega">Mega win</span>
+    <span data-msg="spinSub">{bet} coins</span>
+    <span data-msg="freeWord">Free</span>
+    <span data-msg="spinWord">Spin</span>
+    <span data-msg="freeSub">{n} left</span>
+    <span data-msg="freezePick">Tap reels to freeze them for your next spin. Each reel uses one Freeze.</span>
+    <span data-msg="freezeSet">{n} reels frozen. Spin when you're ready.</span>
+    <span data-msg="freezeSetOne">1 reel frozen. Spin when you're ready.</span>
+    <span data-msg="respinPick">Tap a reel to spin it again. The other reels stay as they are.</span>
+    <span data-msg="wandPick">Tap a symbol to turn it into a Wild.</span>
+    <span data-msg="bombPick">Tap a symbol to blast it and its neighbours.</span>
+    <span data-msg="toolEmpty">You're out of {tool}s. Get more in the shop or from the calendar.</span>
+    <span data-msg="toolNeedSpin">Spin first, then use the {tool} on the reels.</span>
+    <span data-msg="needCoins">Not enough coins for that bet. Lower the bet, open your calendar or visit the shop.</span>
+    <span data-msg="calSeason">Night {day} of 8.</span>
+    <span data-msg="readyTitle">Night {day} gift is ready!</span>
+    <span data-msg="calPersonal">Night {day} of 8.</span>
+    <span data-msg="calToday">Tap tonight's gift under the flame to open it!</span>
+    <span data-msg="calDone">See you tomorrow night for gift {next}!</span>
+    <span data-msg="calFinished">Happy Hanukkah! The hanukkiah is complete. See you next year!</span>
+    <span data-msg="calLocked">Gift {day} opens on night {day}.</span>
+    <span data-msg="calMissed">Gift {day} was missed. Come back every night!</span>
+    <span data-msg="calOpened">Gift {day} is already open.</span>
+    <span data-msg="revealDay">Night {day} gift</span>
+    <span data-msg="revealText">Tap Collect to add it to your account.</span>
+    <span data-msg="grandReveal">You opened {n} gifts and unlocked the {tier}! Tap Collect to add it to your account.</span>
+    <span data-msg="collected">Gifts collected. See you tomorrow night for gift {next}!</span>
+    <span data-msg="prizeCoins">{n} coins</span>
+    <span data-msg="prizeFree">{n} free spins</span>
+    <span data-msg="prizeFreeze">{n} Freeze</span>
+    <span data-msg="prizeFreezes">{n} Freezes</span>
+    <span data-msg="prizeRespin">{n} Respin</span>
+    <span data-msg="prizeRespins">{n} Respins</span>
+    <span data-msg="prizeWand">{n} Wand</span>
+    <span data-msg="prizeWands">{n} Wands</span>
+    <span data-msg="prizeBomb">{n} Bomb</span>
+    <span data-msg="prizeBombs">{n} Bombs</span>
+    <span data-msg="purchased">Purchased</span>
+    <span data-msg="boostShort">You need {cost} coins for that. Spin a little more or open today's calendar gift.</span>
+    <span data-msg="shopDemo">Thanks for choosing the {item}! This shop is a demo, so no payment is taken and nothing is added.</span>
+    <span data-msg="signupTitle">Create your account</span>
+    <span data-msg="loginTitle">Welcome back</span>
+    <span data-msg="signupBtn">Create account</span>
+    <span data-msg="loginBtn">Login</span>
+    <span data-msg="accountOff">Accounts aren't connected yet. Your progress is saved on this device.</span>
+    <span data-msg="toolFreeze">Freeze</span>
+    <span data-msg="toolRespin">Respin</span>
+    <span data-msg="toolWand">Wand</span>
+    <span data-msg="toolBomb">Bomb</span>
+    <span data-msg="lineLabel">Line {n}</span>
+  </div>
+
+</div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="img/logo.svg" alt="LuckyPop Casino" width="301" height="70">
+          <p>Seasonal slots, nightly gifts and jackpots, all with play money.</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Games</h4>
+            <ul><li><a href="#" class="fake-link">Miracle of Lights</a></li><li><a href="https://natams.github.io/LuckyPop-Christmas-Slots/" class="fake-link game-link">Christmas Slots</a></li><li><a href="#" class="fake-link">Jackpots</a></li><li><a href="#" class="fake-link">Hanukkah Calendar</a></li></ul>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <ul><li><a href="#" class="fake-link">How to play</a></li><li><a href="#" class="fake-link">Terms and conditions</a></li><li><a href="#" class="fake-link">Privacy policy</a></li></ul>
+          </div>
+          <div>
+            <h4>Play safe</h4>
+            <ul><li><a href="#" class="fake-link">Responsible gaming</a></li><li><a href="#" class="fake-link">Set limits</a></li><li><a href="#" class="fake-link">Take a break</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-badges">
+        <span class="age">18+</span>
+        <span>Play responsibly</span>
+        <span>Play money only</span>
+        <span>No real money gambling</span>
+      </div>
+      <p class="footer-note">18+ only. This is not a real casino game. Miracle of Lights is a demo project. LuckyPop is a fictional brand.</p>
+      <p class="footer-legal">Coins, jackpots and prizes are play money with no cash value. No real payments are taken and nothing can be bought or cashed out. © 2026 LuckyPop. Designed and developed by <a class="credit-link" href="https://www.nathalieamselem.com/projects.html" target="_blank" rel="noopener">Nathalie Amselem</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

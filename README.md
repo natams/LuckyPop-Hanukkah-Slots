@@ -2,7 +2,7 @@
 
 Miracle of Lights is a Hanukkah slot for LuckyPop Casino, built on the same game engine as Christmas Slots with a full Hanukkah theme. LuckyPop is a fictional casino brand. All coins are play money and no real payments are taken.
 
-**Play it here:** [natams.github.io/LuckyPop-Miracle-of-Lights](https://natams.github.io/LuckyPop-Miracle-of-Lights/)
+**Play it here:** [natams.github.io/LuckyPop-Hanukkah-Slots](https://natams.github.io/LuckyPop-Hanukkah-Slots/)
 
 ## Goals
 
@@ -53,7 +53,7 @@ All tools can be used straight away, even before the first spin.
 * Opening a gift lights its candle. Opened gifts show their prize, missed ones stay grey with an unlit candle, and tonight's candle glows until its gift is opened.
 * Gifts grow through the week, from coins and tools to free spins, with the biggest gold gift on night 8.
 * The night 8 gift grows with loyalty. Open all 7 earlier gifts for the full gift, 4 or more for the half gift, or get a small gift otherwise. The levels are set in `#grand-tiers` in `index.html`.
-* During Hanukkah (from the evening of 4 December 2026) the calendar follows the real date. The rest of the year, each player gets their own eight night calendar starting on the day they first play. The start date is `data-event-start` on `#app`.
+* During Hanukkah the calendar follows the real nights. Night 1 starts at sundown on Friday 4 December 2026, and each new gift unlocks at the next sundown, set to 17:00 local time. In the 4 days before Hanukkah the calendar stays locked and says when the first night begins. The rest of the year, each player gets their own eight night calendar starting on the day they first play. The start date, sundown time and waiting days are `data-event-start`, `data-event-sundown` and `data-event-wait` on `#app`.
 
 ### Look and feel
 
@@ -96,7 +96,7 @@ The game economy is the same as Christmas Slots, tuned with a simulation of 300,
 
 ## Try it
 
-Play at [natams.github.io/LuckyPop-Miracle-of-Lights](https://natams.github.io/LuckyPop-Miracle-of-Lights/), or open `index.html` in a browser. Add these test codes to the end of the address:
+Play at [natams.github.io/LuckyPop-Hanukkah-Slots](https://natams.github.io/LuckyPop-Hanukkah-Slots/), or open `index.html` in a browser. Add these test codes to the end of the address:
 
 | Test code | What it does |
 |---|---|

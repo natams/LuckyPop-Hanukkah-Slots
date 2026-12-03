@@ -16,6 +16,8 @@
     bigWin: Number(app.dataset.bigWin),
     megaWin: Number(app.dataset.megaWin),
     eventStart: app.dataset.eventStart,
+    sundown: app.dataset.eventSundown || '17:00',
+    waitDays: Number(app.dataset.eventWait || 4),
     eventDays: Number(app.dataset.eventDays),
     holdTrigger: Number(app.dataset.holdTrigger),
     respins: Number(app.dataset.respins),
@@ -180,8 +182,12 @@
     if (forced >= 1 && forced <= cfg.eventDays) return { day: forced, mode: 'preview' };
     const now = new Date();
     const [sy, sm, sd] = cfg.eventStart.split('-').map(Number);
-    const night = Math.round((midnight(now) - new Date(sy, sm - 1, sd)) / 86400000) + 1;
-    if (night >= 1 && night <= cfg.eventDays) return { day: night, mode: 'season' };
+    const [sh, smin] = cfg.sundown.split(':').map(Number);
+    const first = new Date(sy, sm - 1, sd, sh, smin);
+    const since = now - first;
+    const night = Math.floor(since / 86400000) + 1;
+    if (since >= 0 && night <= cfg.eventDays) return { day: night, mode: 'season' };
+    if (since < 0 && since > -cfg.waitDays * 86400000) return { day: 0, mode: 'season', first };
     let start = store.get('start', '');
     if (!start) {
       start = dayKey(now);
@@ -749,7 +755,7 @@
     reelsEl.classList.toggle('pick-reel', mode === 'freeze' || mode === 'respin');
     reels.forEach(({ reel }, r) => reel.classList.toggle('frozen', frozen.includes(r)));
 
-    const ready = state.welcomed && !state.opened.includes(cal.day);
+    const ready = cal.day >= 1 && state.welcomed && !state.opened.includes(cal.day);
     $('#door-badge').hidden = !ready;
     $('#open-calendar').classList.toggle('ready', ready);
     $('#open-calendar').disabled = busy;
@@ -1495,6 +1501,10 @@
   }
 
   function calendarStatus() {
+    if (cal.day < 1) {
+      const when = midnight(cal.first).getTime() === midnight(new Date()).getTime() ? 'tonight' : cal.first.toLocaleDateString('en-US', { weekday: 'long' });
+      return msg('calWaiting', { when });
+    }
     if (!state.opened.includes(cal.day)) return msg('calToday');
     if (cal.day >= cfg.eventDays) return msg('calFinished');
     return msg('calDone', { next: cal.day + 1 });
@@ -1519,6 +1529,10 @@
     if (pending || opening) return;
     if (state.opened.includes(d.day)) {
       $('#cal-msg').textContent = msg('calOpened', { day: d.day });
+      return;
+    }
+    if (cal.day < 1) {
+      $('#cal-msg').textContent = calendarStatus();
       return;
     }
     if (d.day > cal.day) {
@@ -1745,6 +1759,6 @@
   track('page_view', { calendar_day: cal.day, mode: cal.mode });
 
   if (!state.welcomed) openDialog(dialogs.welcome);
-  else if (!state.opened.includes(cal.day)) setTimeout(openReady, 600);
+  else if (cal.day >= 1 && !state.opened.includes(cal.day)) setTimeout(openReady, 600);
   else if (state.free === 0 && state.coins < cfg.bets[0]) openEmpty();
 })();

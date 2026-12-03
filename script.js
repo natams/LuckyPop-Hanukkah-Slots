@@ -1500,9 +1500,23 @@
     $('#cal-left').textContent = Math.max(0, cfg.eventDays - cal.day);
   }
 
+  function waitWhen() {
+    return midnight(cal.first).getTime() === midnight(new Date()).getTime() ? 'tonight' : cal.first.toLocaleDateString('en-US', { weekday: 'long' });
+  }
+
+  function paintWait() {
+    const waiting = cal.day < 1;
+    $('#cal-wait').hidden = !waiting;
+    $('#cal-msg').hidden = waiting;
+    if (!waiting) return;
+    const when = waitWhen();
+    $('#wait-title').textContent = msg('waitTitle', { when: when === 'tonight' ? when : 'on ' + when });
+    $('#wait-text').textContent = msg('waitText');
+  }
+
   function calendarStatus() {
     if (cal.day < 1) {
-      const when = midnight(cal.first).getTime() === midnight(new Date()).getTime() ? 'tonight' : cal.first.toLocaleDateString('en-US', { weekday: 'long' });
+      const when = waitWhen();
       return msg('calWaiting', { when });
     }
     if (!state.opened.includes(cal.day)) return msg('calToday');
@@ -1517,6 +1531,7 @@
     closeDialog(dialogs.ready);
     $('#reveal').hidden = true;
     $('#cal-msg').textContent = calendarStatus();
+    paintWait();
     openDialog(dialogs.calendar);
     layoutPath();
     $('#cal-scroll').scrollTop = 0;

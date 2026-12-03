@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
-  <script src="script.js?v=14" defer></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script src="script.js?v=15" defer></script>
 </head>
 <body>
 <div class="hero" aria-hidden="true"></div>
@@ -207,6 +207,14 @@
             <svg class="pipe" id="pipe" aria-hidden="true"></svg>
           </div>
         </div>
+        <div class="cal-wait" id="cal-wait" hidden>
+          <div class="wait-card">
+            <svg class="wait-icon" viewBox="0 0 16 16" width="44" height="44" aria-hidden="true"><path d="M2 5.5 V9.5 H14 V5.5 M5 5.5 V9.5 M8 3.5 V14 M11 5.5 V9.5 M5 14 H11" fill="none" stroke="#ffd23f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="1.8" r="1.1" fill="#ff9f1f"/></svg>
+            <p class="kicker">Coming soon</p>
+            <h3 id="wait-title"></h3>
+            <p id="wait-text"></p>
+          </div>
+        </div>
       </div>
       <div class="reveal" id="reveal" hidden>
         <div class="reveal-rays" aria-hidden="true"></div>
@@ -385,6 +393,8 @@
     <span data-msg="calSeason">Night {day} of 8.</span>
     <span data-msg="readyTitle">Night {day} gift is ready!</span>
     <span data-msg="calPersonal">Night {day} of 8.</span>
+    <span data-msg="waitTitle">Hanukkah begins {when}</span>
+    <span data-msg="waitText">The first candle lights up at sundown and gift 1 opens then. Come back to start your eight nights of gifts!</span>
     <span data-msg="calWaiting">Hanukkah begins {when} at sundown. The first gift lights up then!</span>
     <span data-msg="calToday">Tap tonight's gift under the flame to open it!</span>
     <span data-msg="calDone">See you tomorrow night for gift {next}!</span>

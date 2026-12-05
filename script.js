@@ -755,7 +755,7 @@
     reelsEl.classList.toggle('pick-reel', mode === 'freeze' || mode === 'respin');
     reels.forEach(({ reel }, r) => reel.classList.toggle('frozen', frozen.includes(r)));
 
-    const ready = cal.day >= 1 && state.welcomed && !state.opened.includes(cal.day);
+    const ready = state.welcomed && waitingGifts().length > 0;
     $('#door-badge').hidden = !ready;
     $('#open-calendar').classList.toggle('ready', ready);
     $('#open-calendar').disabled = busy;
@@ -1244,7 +1244,8 @@
     targets.forEach(([a, b]) => cellAt(a, b).classList.add('drop'));
     await wait(reduceMotion ? 50 : 450);
     const won = settle(t);
-    await afterSettle(won > 0);
+    const bonus = await holdAndWin(lastBet, won > 0);
+    await afterSettle(won + bonus > 0);
   }
 
   function paintPaytable() {
@@ -1490,9 +1491,8 @@
         if (animateFrom === d.day && !reduceMotion) n.classList.add('ignite');
       } else {
         img.src = n.dataset.gift;
-        if (d.day === cal.day) n.classList.add('today');
-        else if (d.day > cal.day) n.classList.add('locked');
-        else n.classList.add('missed');
+        if (d.day <= cal.day) n.classList.add('today');
+        else n.classList.add('locked');
       }
     });
     $('#cal-opened').textContent = state.opened.length;
@@ -1514,12 +1514,17 @@
     $('#wait-text').textContent = msg('waitText');
   }
 
+  function waitingGifts() {
+    if (cal.day < 1) return [];
+    return days.map((d) => d.day).filter((n) => n <= cal.day && !state.opened.includes(n));
+  }
+
   function calendarStatus() {
     if (cal.day < 1) {
       const when = waitWhen();
       return msg('calWaiting', { when });
     }
-    if (!state.opened.includes(cal.day)) return msg('calToday');
+    if (waitingGifts().length) return msg('calToday');
     if (cal.day >= cfg.eventDays) return msg('calFinished');
     return msg('calDone', { next: cal.day + 1 });
   }
@@ -1552,10 +1557,6 @@
     }
     if (d.day > cal.day) {
       $('#cal-msg').textContent = msg('calLocked', { day: d.day });
-      return;
-    }
-    if (d.day < cal.day) {
-      $('#cal-msg').textContent = msg('calMissed', { day: d.day });
       return;
     }
     opening = true;
@@ -1605,7 +1606,7 @@
     collect();
     $('#reveal').hidden = true;
     $('#cal-msg').textContent = calendarStatus();
-    setTimeout(() => closeDialog(dialogs.calendar), 350);
+    if (!waitingGifts().length) setTimeout(() => closeDialog(dialogs.calendar), 350);
   });
 
   dialogs.calendar.addEventListener('close', collect);
@@ -1613,7 +1614,8 @@
 
   function openReady() {
     if (busy) return;
-    $('#ready-title').textContent = msg('readyTitle', { day: cal.day });
+    const n = waitingGifts().length;
+    $('#ready-title').textContent = n > 1 ? msg('readyMany', { n }) : msg('readyTitle', { day: waitingGifts()[0] || cal.day });
     track('gift_ready_shown', { day: cal.day });
     openDialog(dialogs.ready);
   }
@@ -1774,6 +1776,6 @@
   track('page_view', { calendar_day: cal.day, mode: cal.mode });
 
   if (!state.welcomed) openDialog(dialogs.welcome);
-  else if (cal.day >= 1 && !state.opened.includes(cal.day)) setTimeout(openReady, 600);
+  else if (waitingGifts().length) setTimeout(openReady, 600);
   else if (state.free === 0 && state.coins < cfg.bets[0]) openEmpty();
 })();

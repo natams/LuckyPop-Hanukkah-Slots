@@ -50,7 +50,7 @@ All tools can be used straight away, even before the first spin.
 
 * The calendar is a golden hanukkiah. Each of the eight candles holds a gift in a glass bubble above it, and the taller shamash in the middle is always lit.
 * Gifts are lit from right to left, like real candle lighting: night 1 is the rightmost candle.
-* Opening a gift lights its candle. Opened gifts show their prize, missed ones stay grey with an unlit candle, and tonight's candle glows until its gift is opened.
+* Every gift that has already unlocked burns with a soft flame until it is opened, and opened gifts show an open box. Missed nights are never lost: a player who first arrives on night 3 can open gifts 1, 2 and 3, and the calendar stays open until every waiting gift is collected.
 * Gifts grow through the week, from coins and tools to free spins, with the biggest gold gift on night 8.
 * The night 8 gift grows with loyalty. Open all 7 earlier gifts for the full gift, 4 or more for the half gift, or get a small gift otherwise. The levels are set in `#grand-tiers` in `index.html`.
 * During Hanukkah the calendar follows the real nights. Night 1 starts at sundown on Friday 4 December 2026, and each new gift unlocks at the next sundown, set to 17:00 local time. In the 4 days before Hanukkah the calendar stays locked and says when the first night begins. The rest of the year, each player gets their own eight night calendar starting on the day they first play. The start date, sundown time and waiting days are `data-event-start`, `data-event-sundown` and `data-event-wait` on `#app`.

@@ -12,48 +12,6 @@ html.lock body {
 }
 
 .shop,
-.cal-wait {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(6, 16, 42, 0.45);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-  animation: fadeIn 0.3s ease-out;
-}
-
-.wait-card {
-  max-width: 320px;
-  padding: 24px 22px 22px;
-  border: 1px solid rgba(232, 184, 58, 0.6);
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(20, 48, 94, 0.92) 0, rgba(10, 26, 58, 0.95) 100%);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  text-align: center;
-}
-
-.wait-icon {
-  display: block;
-  margin: 0 auto 10px;
-}
-
-.wait-card h3 {
-  margin: 4px 0 8px;
-  color: #ffffff;
-  font-size: 24px;
-  line-height: 1.2;
-}
-
-.wait-card p:last-child {
-  margin: 0;
-  color: #c9d6ea;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .cal-scroll {
   overscroll-behavior: contain;
 }
@@ -95,8 +53,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #c9962b;
-  outline-offset: 2px;
+  outline: none;
 }
 
 img {
@@ -1949,6 +1906,48 @@ dialog[open] {
     linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0) 100%),
     url("img/bg_calendar.jpg") center top / cover no-repeat;
   background-color: #06140f;
+}
+
+.cal-wait {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 16, 42, 0.45);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.wait-card {
+  max-width: 320px;
+  padding: 24px 22px 22px;
+  border: 1px solid rgba(232, 184, 58, 0.6);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(20, 48, 94, 0.92) 0, rgba(10, 26, 58, 0.95) 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.wait-icon {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.wait-card h3 {
+  margin: 4px 0 8px;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.wait-card p:last-child {
+  margin: 0;
+  color: #c9d6ea;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cal-scroll {

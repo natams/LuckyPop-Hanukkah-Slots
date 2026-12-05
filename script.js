@@ -128,8 +128,11 @@
   }
 
   const memory = {};
+  const OWN = ['opened', 'calMode', 'lastOpenDay', 'streak', 'marker', 'start'];
+  const own = (key) => (OWN.includes(key) ? 'hk_' + key : key);
   const store = {
     get(key, fallback) {
+      key = own(key);
       try {
         const v = localStorage.getItem('lp_' + key);
         return v === null ? fallback : v;
@@ -138,6 +141,7 @@
       }
     },
     set(key, value) {
+      key = own(key);
       memory[key] = String(value);
       try { localStorage.setItem('lp_' + key, String(value)); } catch (e) { return; }
     },

@@ -981,7 +981,7 @@
     await wait(reduceMotion ? 300 : 2600);
     bar.hidden = true;
     reelsEl.classList.remove('hold');
-    grid = grid.map((col) => col.map((k) => (k === BLANK ? randomSymbol(true) : k)));
+    grid = grid.map((col) => col.map((k) => (k === BLANK || symKey(k) === COIN ? randomSymbol(true) : k)));
     for (let r = 0; r < 5; r++) setStrip(r);
     toolsLocked = true;
     return amount;
